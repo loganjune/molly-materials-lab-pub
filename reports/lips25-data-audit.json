@@ -1,0 +1,274 @@
+{
+  "name": "LiPS-25",
+  "generated_utc": "2026-11-25T07:12:34.198795+00:00",
+  "source_repository": "https://github.com/nfragapane/lips-25",
+  "paper_doi": "https://doi.org/10.1021/acs.jctc.5c02006",
+  "scope": "Periodic Li-P-S solid-electrolyte structures with energy and atomic-force labels",
+  "elements": {
+    "Li": 3,
+    "P": 15,
+    "S": 16
+  },
+  "published_splits": {
+    "train": {
+      "file": "data/lips-25/train.extxyz",
+      "sha256": "63600195cfd760ae2103550f00181a84164c60362b6ea4b3c3f7633aa17ceb32",
+      "structures": 10018,
+      "atoms": {
+        "minimum": 1,
+        "median": 28.0,
+        "maximum": 448,
+        "total": 425581
+      },
+      "energy_per_atom_ev": {
+        "minimum": -5.792826091666666,
+        "mean": -4.248068680356214,
+        "maximum": 37.25364529
+      },
+      "force_magnitude_ev_per_angstrom": {
+        "median": 0.8545508980751038,
+        "p95": 3.406221389770508,
+        "maximum": 387.27593994140625
+      },
+      "cell_volume_angstrom3": {
+        "minimum": 12.817537737418899,
+        "median": 735.040089244349,
+        "maximum": 8014.647060331126
+      },
+      "unique_compositions": 397,
+      "most_common_compositions": {
+        "Li16P16S48": 747,
+        "P8S20": 642,
+        "S4": 375,
+        "P4": 313,
+        "Li48P16S63": 289,
+        "Li2": 279,
+        "Li4": 256,
+        "P8": 254,
+        "Li28P12S44": 247,
+        "Li16P8S28": 219,
+        "P2": 207,
+        "Li8S4": 193,
+        "S32": 191,
+        "S18": 187,
+        "Li56P8S48": 170,
+        "Li64S32": 148,
+        "Li3": 137,
+        "Li4P20": 137,
+        "P8S12": 134,
+        "S72": 132
+      },
+      "force_field_counts": {
+        "forces": 10018
+      },
+      "duplicate_geometries_within_file": 1172,
+      "duplicate_labeled_records_within_file": 1024,
+      "energy_per_atom_consistency_failures": 0
+    },
+    "val": {
+      "file": "data/lips-25/val.extxyz",
+      "sha256": "94e28b4cb50acb8305412ecec00e2ba341bfac58ed9574e6f5191b33a7b2431c",
+      "structures": 1251,
+      "atoms": {
+        "minimum": 1,
+        "median": 28.0,
+        "maximum": 336,
+        "total": 53842
+      },
+      "energy_per_atom_ev": {
+        "minimum": -5.792736390000001,
+        "mean": -4.264568334098766,
+        "maximum": 31.833554445
+      },
+      "force_magnitude_ev_per_angstrom": {
+        "median": 0.8408738672733307,
+        "p95": 3.3832051753997803,
+        "maximum": 284.36285400390625
+      },
+      "cell_volume_angstrom3": {
+        "minimum": 13.529623157477362,
+        "median": 751.0832912490965,
+        "maximum": 8000.0
+      },
+      "unique_compositions": 129,
+      "most_common_compositions": {
+        "Li16P16S48": 90,
+        "P8S20": 82,
+        "S4": 52,
+        "P4": 40,
+        "P8": 38,
+        "Li28P12S44": 33,
+        "Li4": 32,
+        "Li8S4": 32,
+        "Li48P16S63": 31,
+        "Li2": 30,
+        "S18": 27,
+        "P2": 27,
+        "S32": 26,
+        "Li64S32": 24,
+        "Li16P8S28": 23,
+        "Li56P8S48": 23,
+        "Li6P2": 22,
+        "P84": 18,
+        "S80": 16,
+        "P8S10": 15
+      },
+      "force_field_counts": {
+        "forces": 1251
+      },
+      "duplicate_geometries_within_file": 25,
+      "duplicate_labeled_records_within_file": 23,
+      "energy_per_atom_consistency_failures": 0
+    },
+    "test": {
+      "file": "data/lips-25/test.extxyz",
+      "sha256": "95f294f51ce9e71f6c35bb371a811447db2da623295813c4b29bcae39208ee0c",
+      "structures": 1256,
+      "atoms": {
+        "minimum": 1,
+        "median": 28.0,
+        "maximum": 288,
+        "total": 52153
+      },
+      "energy_per_atom_ev": {
+        "minimum": -5.79273577,
+        "mean": -4.266605300624446,
+        "maximum": 21.32851408
+      },
+      "force_magnitude_ev_per_angstrom": {
+        "median": 0.816599428653717,
+        "p95": 3.35481858253479,
+        "maximum": 254.8810577392578
+      },
+      "cell_volume_angstrom3": {
+        "minimum": 13.956874422888074,
+        "median": 696.027602826625,
+        "maximum": 8000.0
+      },
+      "unique_compositions": 131,
+      "most_common_compositions": {
+        "Li16P16S48": 95,
+        "P8S20": 81,
+        "S4": 53,
+        "P4": 47,
+        "Li2": 34,
+        "Li28P12S44": 33,
+        "Li16P8S28": 32,
+        "Li4": 32,
+        "Li48P16S63": 29,
+        "P2": 29,
+        "P8": 28,
+        "S18": 26,
+        "Li56P8S48": 23,
+        "S32": 23,
+        "Li12P4S16": 21,
+        "S28": 20,
+        "Li6P2": 19,
+        "P24": 18,
+        "P84": 17,
+        "Li12P6S18": 16
+      },
+      "force_field_counts": {
+        "forces": 1256
+      },
+      "duplicate_geometries_within_file": 30,
+      "duplicate_labeled_records_within_file": 24,
+      "energy_per_atom_consistency_failures": 0
+    }
+  },
+  "split_integrity": {
+    "geometry_overlap": {
+      "train_val": 234,
+      "train_test": 208,
+      "val_test": 39
+    },
+    "identical_labeled_record_overlap": {
+      "train_val": 211,
+      "train_test": 185,
+      "val_test": 32
+    }
+  },
+  "published_benchmarks": {
+    "task_1_crystals": {
+      "file": "data/lips-25-benchmarks/crystals_relaxed.extxyz",
+      "sha256": "ab2deae59010fda60ef35dc7cca48ced07e58f38e79bff67906557f5f2f76a82",
+      "structures": 10,
+      "atoms": {
+        "minimum": 12,
+        "median": 28.0,
+        "maximum": 56,
+        "total": 316
+      },
+      "energy_per_atom_ev": {
+        "minimum": -4.939299932857144,
+        "mean": -4.556972180959913,
+        "maximum": -4.125852560833334
+      },
+      "force_magnitude_ev_per_angstrom": {
+        "median": 0.00497921765781939,
+        "p95": 0.009717567823827267,
+        "maximum": 0.0111636221408844
+      },
+      "cell_volume_angstrom3": {
+        "minimum": 181.04711754960582,
+        "median": 590.4054228494847,
+        "maximum": 959.7219101355591
+      },
+      "unique_compositions": 9,
+      "most_common_compositions": {
+        "Li28P4S24": 2,
+        "P8S20": 1,
+        "Li4P4S12": 1,
+        "Li8P4S14": 1,
+        "Li14P6S22": 1,
+        "Li8P4S16": 1,
+        "Li12P4S16": 1,
+        "Li6P2S8": 1,
+        "Li8S4": 1
+      },
+      "force_field_counts": {
+        "dft_forces": 10
+      },
+      "duplicate_geometries_within_file": 0,
+      "duplicate_labeled_records_within_file": 0,
+      "energy_per_atom_consistency_failures": 0
+    },
+    "task_2_melt_quench": {
+      "file": "data/lips-25-benchmarks/mq_errors.extxyz",
+      "sha256": "5cd7fb85c6d8e003706d648751f0036d2094878f02ce93f74b9d8e2ecb5aabf1",
+      "structures": 35,
+      "atoms": {
+        "minimum": 672,
+        "median": 672.0,
+        "maximum": 672,
+        "total": 23520
+      },
+      "energy_per_atom_ev": {
+        "minimum": -4.630149641964286,
+        "mean": -4.394519867508077,
+        "maximum": -4.113554613720238
+      },
+      "force_magnitude_ev_per_angstrom": {
+        "median": 0.8432115316390991,
+        "p95": 2.524784159660339,
+        "maximum": 8.045280456542969
+      },
+      "cell_volume_angstrom3": {
+        "minimum": 12812.384561488563,
+        "median": 13848.082110974563,
+        "maximum": 17962.469463971564
+      },
+      "unique_compositions": 1,
+      "most_common_compositions": {
+        "Li224P96S352": 35
+      },
+      "force_field_counts": {
+        "dft_forces": 35
+      },
+      "duplicate_geometries_within_file": 0,
+      "duplicate_labeled_records_within_file": 0,
+      "energy_per_atom_consistency_failures": 0
+    }
+  },
+  "claim_boundary": "This audit verifies stored data and split integrity; it does not establish model accuracy or experimental validity."
+}

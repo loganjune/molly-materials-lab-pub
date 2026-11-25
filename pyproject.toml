@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molly-materials-lab"
+version = "0.1.0"
+description = "Reproducible evaluation of equivariant interatomic potentials on LiPS-25."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.24,<3",
+]
+
+[project.optional-dependencies]
+benchmark = [
+  "ase==3.26.0",
+  "graph-pes==1.0.2",
+  "mace-torch==0.3.14",
+]
+
+[project.scripts]
+molly-lips-fetch = "molly_materials_lab.fetch:main"
+molly-lips-audit = "molly_materials_lab.data:main"
+molly-lips-benchmark = "molly_materials_lab.benchmark:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

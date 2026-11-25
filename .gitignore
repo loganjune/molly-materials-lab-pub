@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+
+# Secrets and local configuration never belong in Git.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*.json
+
+# Official datasets and model checkpoints are fetched and hash-verified locally.
+data/*
+artifacts/*
+!data/.gitkeep
+!artifacts/.gitkeep
+*.pt
+*.pth
+*.ckpt
+
+# Local run output; reviewed JSON evidence in reports/ is intentionally tracked.
+runs/
+outputs/
+*.log

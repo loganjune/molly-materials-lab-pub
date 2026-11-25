@@ -1,0 +1,1153 @@
+{
+  "name": "Molly Materials Lab \u2014 LiPS-25 benchmark",
+  "generated_utc": "2026-11-25T07:25:56.337394+00:00",
+  "source_repository": "https://github.com/nfragapane/lips-25",
+  "paper_doi": "https://doi.org/10.1021/acs.jctc.5c02006",
+  "runtime": {
+    "graph_pes": "1.0.2",
+    "mace_torch": "0.3.14"
+  },
+  "artifacts": {
+    "fine_tuned_model": {
+      "path": "artifacts/lips-25/mace-omat-finetuned-1.pt",
+      "sha256": "63c673fcb7e30051e311f346325209391fe273420f30dcb81da237018fc07ac2",
+      "upstream_path": "models/fine-tuned/maceomat0/model_1.pt"
+    },
+    "zero_shot_offset_cache": {
+      "path": "artifacts/lips-25/mace-omat-zero-shot-offset.pt",
+      "sha256": "2d419a3f7582478293e38fcbf2a5f42da48a30fe04b1e5ff43f1f23ebd11a80a"
+    },
+    "task_1_data_sha256": "ab2deae59010fda60ef35dc7cca48ced07e58f38e79bff67906557f5f2f76a82",
+    "task_2_data_sha256": "5cd7fb85c6d8e003706d648751f0036d2094878f02ce93f74b9d8e2ecb5aabf1",
+    "offset_data_sha256": "d7f6643f57b55ac0375bfbf2f8704f93b2a1c251a628aaa88b3a8f85d54f6e2c"
+  },
+  "models": {
+    "zero_shot": {
+      "name": "MACE-OMat medium-omat-0 with fitted energy offsets",
+      "task_1_phase_formation": {
+        "protocol": "Published Task 1 alternative using the same DFT-relaxed structures, without model-driven relaxation",
+        "structures": 10,
+        "formation_energy_rmse_ev_per_atom": 0.015583438840507054,
+        "formation_energy_mae_ev_per_atom": 0.01109983360491153,
+        "phases": [
+          {
+            "name": "P2S5",
+            "x_li2s": 0.0,
+            "reference_ev_per_atom": 0.0,
+            "prediction_ev_per_atom": 0.0,
+            "absolute_error_ev_per_atom": 0.0
+          },
+          {
+            "name": "Li2P2S6",
+            "x_li2s": 0.5,
+            "reference_ev_per_atom": -0.07322298674999957,
+            "prediction_ev_per_atom": -0.03644132614135742,
+            "absolute_error_ev_per_atom": 0.036781660608642144
+          },
+          {
+            "name": "Li4P2S7",
+            "x_li2s": 0.67,
+            "reference_ev_per_atom": -0.08566829658342208,
+            "prediction_ev_per_atom": -0.06301090333536491,
+            "absolute_error_ev_per_atom": 0.02265739324805717
+          },
+          {
+            "name": "Li7P3S11",
+            "x_li2s": 0.7,
+            "reference_ev_per_atom": -0.09745108101190399,
+            "prediction_ev_per_atom": -0.08036860965547073,
+            "absolute_error_ev_per_atom": 0.01708247135643326
+          },
+          {
+            "name": "alpha-Li3PS4",
+            "x_li2s": 0.75,
+            "reference_ev_per_atom": -0.04732640462053528,
+            "prediction_ev_per_atom": -0.0448941077504843,
+            "absolute_error_ev_per_atom": 0.002432296870050976
+          },
+          {
+            "name": "beta-Li3PS4",
+            "x_li2s": 0.75,
+            "reference_ev_per_atom": -0.11139931859374919,
+            "prediction_ev_per_atom": -0.101948082447052,
+            "absolute_error_ev_per_atom": 0.009451236146697184
+          },
+          {
+            "name": "gamma-Li3PS4",
+            "x_li2s": 0.75,
+            "reference_ev_per_atom": -0.11542379453124951,
+            "prediction_ev_per_atom": -0.10775786638259888,
+            "absolute_error_ev_per_atom": 0.007665928148650636
+          },
+          {
+            "name": "high-T Li7PS6",
+            "x_li2s": 0.875,
+            "reference_ev_per_atom": -0.037445579732142624,
+            "prediction_ev_per_atom": -0.028407812118530273,
+            "absolute_error_ev_per_atom": 0.00903776761361235
+          },
+          {
+            "name": "low-T Li7PS6",
+            "x_li2s": 0.875,
+            "reference_ev_per_atom": -0.04433277276785676,
+            "prediction_ev_per_atom": -0.038443190710885186,
+            "absolute_error_ev_per_atom": 0.005889582056971571
+          },
+          {
+            "name": "Li2S",
+            "x_li2s": 1.0,
+            "reference_ev_per_atom": 0.0,
+            "prediction_ev_per_atom": 0.0,
+            "absolute_error_ev_per_atom": 0.0
+          }
+        ]
+      },
+      "task_2_melt_quench": {
+        "protocol": "Published Task 2 DFT-labeled melt-quench snapshots",
+        "frames": 35,
+        "atoms_per_frame": 672,
+        "energy_mae_mev_per_atom": 68.03708825762652,
+        "energy_p95_absolute_error_mev_per_atom": 90.25305138327795,
+        "force_rmse_mev_per_angstrom": 114.5357974271285,
+        "force_frame_p95_rmse_mev_per_angstrom": 159.49760135857775,
+        "finite_frames": 35,
+        "elapsed_seconds": 63.817507208,
+        "trajectory_windows": {
+          "0-25_ps": {
+            "frames": 5,
+            "energy_mae_mev_per_atom": 52.20452125799859,
+            "force_rmse_mev_per_angstrom": 59.24574446416929
+          },
+          "25-75_ps": {
+            "frames": 10,
+            "energy_mae_mev_per_atom": 62.98318017187485,
+            "force_rmse_mev_per_angstrom": 102.95358274603917
+          },
+          "75-100_ps": {
+            "frames": 5,
+            "energy_mae_mev_per_atom": 87.68553652827418,
+            "force_rmse_mev_per_angstrom": 157.44156392639275
+          },
+          "100-150_ps": {
+            "frames": 10,
+            "energy_mae_mev_per_atom": 74.20907293452385,
+            "force_rmse_mev_per_angstrom": 128.85745622620897
+          },
+          "150-175_ps": {
+            "frames": 5,
+            "energy_mae_mev_per_atom": 61.985053804315456,
+            "force_rmse_mev_per_angstrom": 95.51894841603766
+          }
+        },
+        "per_frame": [
+          {
+            "label": "mq_0",
+            "source_trajectory_step": 0,
+            "simulation_time_ps": 0,
+            "reference_energy_ev_per_atom": -4.630149641964286,
+            "prediction_energy_ev_per_atom": -4.686742510114398,
+            "energy_absolute_error_mev_per_atom": 56.592868150112,
+            "force_rmse_mev_per_angstrom": 37.77156789733894,
+            "maximum_predicted_force_ev_per_angstrom": 0.16428184509277344,
+            "net_predicted_force_ev_per_angstrom": 8.450273298876709e-07,
+            "finite": true
+          },
+          {
+            "label": "mq_5000",
+            "source_trajectory_step": 5000,
+            "simulation_time_ps": 5,
+            "reference_energy_ev_per_atom": -4.5769974216071425,
+            "prediction_energy_ev_per_atom": -4.628001258486793,
+            "energy_absolute_error_mev_per_atom": 51.0038368796506,
+            "force_rmse_mev_per_angstrom": 60.76610305376961,
+            "maximum_predicted_force_ev_per_angstrom": 2.5345492362976074,
+            "net_predicted_force_ev_per_angstrom": 3.035743702639593e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_10000",
+            "source_trajectory_step": 10000,
+            "simulation_time_ps": 10,
+            "reference_energy_ev_per_atom": -4.5759984807440475,
+            "prediction_energy_ev_per_atom": -4.628279186430431,
+            "energy_absolute_error_mev_per_atom": 52.280705686383655,
+            "force_rmse_mev_per_angstrom": 71.69023641640361,
+            "maximum_predicted_force_ev_per_angstrom": 2.849626064300537,
+            "net_predicted_force_ev_per_angstrom": 2.0709933323814766e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_15000",
+            "source_trajectory_step": 15000,
+            "simulation_time_ps": 15,
+            "reference_energy_ev_per_atom": -4.578520687529762,
+            "prediction_energy_ev_per_atom": -4.628879002162388,
+            "energy_absolute_error_mev_per_atom": 50.358314632625856,
+            "force_rmse_mev_per_angstrom": 61.663351695116454,
+            "maximum_predicted_force_ev_per_angstrom": 3.044031858444214,
+            "net_predicted_force_ev_per_angstrom": 4.599706244334811e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_20000",
+            "source_trajectory_step": 20000,
+            "simulation_time_ps": 20,
+            "reference_energy_ev_per_atom": -4.5779987519642855,
+            "prediction_energy_ev_per_atom": -4.628785632905506,
+            "energy_absolute_error_mev_per_atom": 50.78688094122086,
+            "force_rmse_mev_per_angstrom": 59.06963368845396,
+            "maximum_predicted_force_ev_per_angstrom": 3.9599263668060303,
+            "net_predicted_force_ev_per_angstrom": 5.692165359505452e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_25000",
+            "source_trajectory_step": 25000,
+            "simulation_time_ps": 25,
+            "reference_energy_ev_per_atom": -4.577571544151786,
+            "prediction_energy_ev_per_atom": -4.62968989780971,
+            "energy_absolute_error_mev_per_atom": 52.11835365792439,
+            "force_rmse_mev_per_angstrom": 65.81114801888887,
+            "maximum_predicted_force_ev_per_angstrom": 2.725815534591675,
+            "net_predicted_force_ev_per_angstrom": 3.71514374819526e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_30000",
+            "source_trajectory_step": 30000,
+            "simulation_time_ps": 30,
+            "reference_energy_ev_per_atom": -4.559566506681548,
+            "prediction_energy_ev_per_atom": -4.611591520763579,
+            "energy_absolute_error_mev_per_atom": 52.025014082031085,
+            "force_rmse_mev_per_angstrom": 75.98666653292109,
+            "maximum_predicted_force_ev_per_angstrom": 3.2618248462677,
+            "net_predicted_force_ev_per_angstrom": 5.627038262900896e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_35000",
+            "source_trajectory_step": 35000,
+            "simulation_time_ps": 35,
+            "reference_energy_ev_per_atom": -4.532707822485119,
+            "prediction_energy_ev_per_atom": -4.588856288364956,
+            "energy_absolute_error_mev_per_atom": 56.14846587983635,
+            "force_rmse_mev_per_angstrom": 76.63352079979336,
+            "maximum_predicted_force_ev_per_angstrom": 4.438094139099121,
+            "net_predicted_force_ev_per_angstrom": 1.7912361727212556e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_40000",
+            "source_trajectory_step": 40000,
+            "simulation_time_ps": 40,
+            "reference_energy_ev_per_atom": -4.503770290133929,
+            "prediction_energy_ev_per_atom": -4.563041323707218,
+            "energy_absolute_error_mev_per_atom": 59.27103357328889,
+            "force_rmse_mev_per_angstrom": 86.97053917631219,
+            "maximum_predicted_force_ev_per_angstrom": 4.042510986328125,
+            "net_predicted_force_ev_per_angstrom": 1.0304538591299206e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_45000",
+            "source_trajectory_step": 45000,
+            "simulation_time_ps": 45,
+            "reference_energy_ev_per_atom": -4.472486229255953,
+            "prediction_energy_ev_per_atom": -4.533668881370907,
+            "energy_absolute_error_mev_per_atom": 61.18265211495455,
+            "force_rmse_mev_per_angstrom": 96.44803531584456,
+            "maximum_predicted_force_ev_per_angstrom": 4.414942741394043,
+            "net_predicted_force_ev_per_angstrom": 2.4361918349313783e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_50000",
+            "source_trajectory_step": 50000,
+            "simulation_time_ps": 50,
+            "reference_energy_ev_per_atom": -4.457554605580357,
+            "prediction_energy_ev_per_atom": -4.517938159760975,
+            "energy_absolute_error_mev_per_atom": 60.38355418061769,
+            "force_rmse_mev_per_angstrom": 101.86224686648809,
+            "maximum_predicted_force_ev_per_angstrom": 5.666847229003906,
+            "net_predicted_force_ev_per_angstrom": 1.0755624316516332e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_55000",
+            "source_trajectory_step": 55000,
+            "simulation_time_ps": 55,
+            "reference_energy_ev_per_atom": -4.406195401577381,
+            "prediction_energy_ev_per_atom": -4.4693280174618675,
+            "energy_absolute_error_mev_per_atom": 63.13261588448604,
+            "force_rmse_mev_per_angstrom": 106.51251440825222,
+            "maximum_predicted_force_ev_per_angstrom": 5.904834270477295,
+            "net_predicted_force_ev_per_angstrom": 8.580381290812511e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_60000",
+            "source_trajectory_step": 60000,
+            "simulation_time_ps": 60,
+            "reference_energy_ev_per_atom": -4.347017207038691,
+            "prediction_energy_ev_per_atom": -4.421928405761719,
+            "energy_absolute_error_mev_per_atom": 74.91119872302754,
+            "force_rmse_mev_per_angstrom": 116.59434052850773,
+            "maximum_predicted_force_ev_per_angstrom": 6.363266944885254,
+            "net_predicted_force_ev_per_angstrom": 1.1500337677716743e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_65000",
+            "source_trajectory_step": 65000,
+            "simulation_time_ps": 65,
+            "reference_energy_ev_per_atom": -4.280648590252976,
+            "prediction_energy_ev_per_atom": -4.355865478515625,
+            "energy_absolute_error_mev_per_atom": 75.21688826264938,
+            "force_rmse_mev_per_angstrom": 136.88467786401898,
+            "maximum_predicted_force_ev_per_angstrom": 6.320487022399902,
+            "net_predicted_force_ev_per_angstrom": 6.985196250752779e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_70000",
+            "source_trajectory_step": 70000,
+            "simulation_time_ps": 70,
+            "reference_energy_ev_per_atom": -4.227479451458334,
+            "prediction_energy_ev_per_atom": -4.302921476818266,
+            "energy_absolute_error_mev_per_atom": 75.44202535993261,
+            "force_rmse_mev_per_angstrom": 138.1956520935348,
+            "maximum_predicted_force_ev_per_angstrom": 6.547255516052246,
+            "net_predicted_force_ev_per_angstrom": 1.853234789450653e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_75000",
+            "source_trajectory_step": 75000,
+            "simulation_time_ps": 75,
+            "reference_energy_ev_per_atom": -4.155269380684524,
+            "prediction_energy_ev_per_atom": -4.245519365583148,
+            "energy_absolute_error_mev_per_atom": 90.249984898624,
+            "force_rmse_mev_per_angstrom": 161.94450574925375,
+            "maximum_predicted_force_ev_per_angstrom": 6.473363876342773,
+            "net_predicted_force_ev_per_angstrom": 5.168533789401408e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_80000",
+            "source_trajectory_step": 80000,
+            "simulation_time_ps": 80,
+            "reference_energy_ev_per_atom": -4.13770850938988,
+            "prediction_energy_ev_per_atom": -4.228659856887091,
+            "energy_absolute_error_mev_per_atom": 90.95134749721012,
+            "force_rmse_mev_per_angstrom": 145.12277160815498,
+            "maximum_predicted_force_ev_per_angstrom": 6.618074417114258,
+            "net_predicted_force_ev_per_angstrom": 5.818707904836629e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_85000",
+            "source_trajectory_step": 85000,
+            "simulation_time_ps": 85,
+            "reference_energy_ev_per_atom": -4.113554613720238,
+            "prediction_energy_ev_per_atom": -4.202578226725261,
+            "energy_absolute_error_mev_per_atom": 89.02361300502281,
+            "force_rmse_mev_per_angstrom": 165.5336837624765,
+            "maximum_predicted_force_ev_per_angstrom": 6.220998764038086,
+            "net_predicted_force_ev_per_angstrom": 1.1067862033087295e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_90000",
+            "source_trajectory_step": 90000,
+            "simulation_time_ps": 90,
+            "reference_energy_ev_per_atom": -4.145550839107143,
+            "prediction_energy_ev_per_atom": -4.228638421921503,
+            "energy_absolute_error_mev_per_atom": 83.08758281436025,
+            "force_rmse_mev_per_angstrom": 158.11399811215023,
+            "maximum_predicted_force_ev_per_angstrom": 5.625688076019287,
+            "net_predicted_force_ev_per_angstrom": 8.783235898590647e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_95000",
+            "source_trajectory_step": 95000,
+            "simulation_time_ps": 95,
+            "reference_energy_ev_per_atom": -4.138467885357143,
+            "prediction_energy_ev_per_atom": -4.223583039783296,
+            "energy_absolute_error_mev_per_atom": 85.1151544261537,
+            "force_rmse_mev_per_angstrom": 155.7278126005584,
+            "maximum_predicted_force_ev_per_angstrom": 5.806305885314941,
+            "net_predicted_force_ev_per_angstrom": 2.0009501895401627e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_100000",
+            "source_trajectory_step": 100000,
+            "simulation_time_ps": 100,
+            "reference_energy_ev_per_atom": -4.119705090639881,
+            "prediction_energy_ev_per_atom": -4.209965297154018,
+            "energy_absolute_error_mev_per_atom": 90.26020651413714,
+            "force_rmse_mev_per_angstrom": 158.44892804828805,
+            "maximum_predicted_force_ev_per_angstrom": 7.841302871704102,
+            "net_predicted_force_ev_per_angstrom": 6.667266461590771e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_105000",
+            "source_trajectory_step": 105000,
+            "simulation_time_ps": 105,
+            "reference_energy_ev_per_atom": -4.157832614241071,
+            "prediction_energy_ev_per_atom": -4.239901224772136,
+            "energy_absolute_error_mev_per_atom": 82.0686105310644,
+            "force_rmse_mev_per_angstrom": 151.35543033375262,
+            "maximum_predicted_force_ev_per_angstrom": 4.6905035972595215,
+            "net_predicted_force_ev_per_angstrom": 6.6566008172230795e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_110000",
+            "source_trajectory_step": 110000,
+            "simulation_time_ps": 110,
+            "reference_energy_ev_per_atom": -4.2202894190625,
+            "prediction_energy_ev_per_atom": -4.294023786272321,
+            "energy_absolute_error_mev_per_atom": 73.73436720982073,
+            "force_rmse_mev_per_angstrom": 144.9693069596786,
+            "maximum_predicted_force_ev_per_angstrom": 7.720851421356201,
+            "net_predicted_force_ev_per_angstrom": 9.885749932436738e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_115000",
+            "source_trajectory_step": 115000,
+            "simulation_time_ps": 115,
+            "reference_energy_ev_per_atom": -4.2677716630505955,
+            "prediction_energy_ev_per_atom": -4.342271350678944,
+            "energy_absolute_error_mev_per_atom": 74.49968762834835,
+            "force_rmse_mev_per_angstrom": 144.27285023316284,
+            "maximum_predicted_force_ev_per_angstrom": 5.1142096519470215,
+            "net_predicted_force_ev_per_angstrom": 1.1123254807898775e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_120000",
+            "source_trajectory_step": 120000,
+            "simulation_time_ps": 120,
+            "reference_energy_ev_per_atom": -4.316985557991071,
+            "prediction_energy_ev_per_atom": -4.393313816615513,
+            "energy_absolute_error_mev_per_atom": 76.32825862444204,
+            "force_rmse_mev_per_angstrom": 124.53009611732715,
+            "maximum_predicted_force_ev_per_angstrom": 5.485670566558838,
+            "net_predicted_force_ev_per_angstrom": 6.396678145392798e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_125000",
+            "source_trajectory_step": 125000,
+            "simulation_time_ps": 125,
+            "reference_energy_ev_per_atom": -4.365030787485119,
+            "prediction_energy_ev_per_atom": -4.440400259835379,
+            "energy_absolute_error_mev_per_atom": 75.36947235026048,
+            "force_rmse_mev_per_angstrom": 113.23898604066837,
+            "maximum_predicted_force_ev_per_angstrom": 5.153740882873535,
+            "net_predicted_force_ev_per_angstrom": 6.068926722946344e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_130000",
+            "source_trajectory_step": 130000,
+            "simulation_time_ps": 130,
+            "reference_energy_ev_per_atom": -4.392687587693453,
+            "prediction_energy_ev_per_atom": -4.464054652622768,
+            "energy_absolute_error_mev_per_atom": 71.36706492931566,
+            "force_rmse_mev_per_angstrom": 116.8929397121464,
+            "maximum_predicted_force_ev_per_angstrom": 5.5885329246521,
+            "net_predicted_force_ev_per_angstrom": 7.412829745589988e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_135000",
+            "source_trajectory_step": 135000,
+            "simulation_time_ps": 135,
+            "reference_energy_ev_per_atom": -4.4338557426190475,
+            "prediction_energy_ev_per_atom": -4.504151480538504,
+            "energy_absolute_error_mev_per_atom": 70.29573791945687,
+            "force_rmse_mev_per_angstrom": 113.05184190557992,
+            "maximum_predicted_force_ev_per_angstrom": 4.0041399002075195,
+            "net_predicted_force_ev_per_angstrom": 1.0727718290581834e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_140000",
+            "source_trajectory_step": 140000,
+            "simulation_time_ps": 140,
+            "reference_energy_ev_per_atom": -4.475477880372024,
+            "prediction_energy_ev_per_atom": -4.540601094563802,
+            "energy_absolute_error_mev_per_atom": 65.12321419177792,
+            "force_rmse_mev_per_angstrom": 100.15930326189043,
+            "maximum_predicted_force_ev_per_angstrom": 3.278383255004883,
+            "net_predicted_force_ev_per_angstrom": 5.098641850054264e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_145000",
+            "source_trajectory_step": 145000,
+            "simulation_time_ps": 145,
+            "reference_energy_ev_per_atom": -4.4901193281696425,
+            "prediction_energy_ev_per_atom": -4.5531634376162575,
+            "energy_absolute_error_mev_per_atom": 63.04410944661498,
+            "force_rmse_mev_per_angstrom": 106.72290636853914,
+            "maximum_predicted_force_ev_per_angstrom": 3.531747341156006,
+            "net_predicted_force_ev_per_angstrom": 4.579968390316935e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_150000",
+            "source_trajectory_step": 150000,
+            "simulation_time_ps": 150,
+            "reference_energy_ev_per_atom": -4.512547010372024,
+            "prediction_energy_ev_per_atom": -4.5749017624627974,
+            "energy_absolute_error_mev_per_atom": 62.35475209077368,
+            "force_rmse_mev_per_angstrom": 101.71251649687794,
+            "maximum_predicted_force_ev_per_angstrom": 2.9275145530700684,
+            "net_predicted_force_ev_per_angstrom": 5.0006660785584245e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_155000",
+            "source_trajectory_step": 155000,
+            "simulation_time_ps": 155,
+            "reference_energy_ev_per_atom": -4.51132493014881,
+            "prediction_energy_ev_per_atom": -4.572717939104352,
+            "energy_absolute_error_mev_per_atom": 61.39300895554278,
+            "force_rmse_mev_per_angstrom": 94.259187903961,
+            "maximum_predicted_force_ev_per_angstrom": 2.549377679824829,
+            "net_predicted_force_ev_per_angstrom": 1.4035034837434068e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_160000",
+            "source_trajectory_step": 160000,
+            "simulation_time_ps": 160,
+            "reference_energy_ev_per_atom": -4.515759522202381,
+            "prediction_energy_ev_per_atom": -4.577870323544457,
+            "energy_absolute_error_mev_per_atom": 62.110801342075916,
+            "force_rmse_mev_per_angstrom": 97.877505339249,
+            "maximum_predicted_force_ev_per_angstrom": 3.0392818450927734,
+            "net_predicted_force_ev_per_angstrom": 1.0218644092674367e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_165000",
+            "source_trajectory_step": 165000,
+            "simulation_time_ps": 165,
+            "reference_energy_ev_per_atom": -4.516785799910714,
+            "prediction_energy_ev_per_atom": -4.578987121582031,
+            "energy_absolute_error_mev_per_atom": 62.20132167131709,
+            "force_rmse_mev_per_angstrom": 92.11088248435732,
+            "maximum_predicted_force_ev_per_angstrom": 2.625415802001953,
+            "net_predicted_force_ev_per_angstrom": 9.68140102486359e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_170000",
+            "source_trajectory_step": 170000,
+            "simulation_time_ps": 170,
+            "reference_energy_ev_per_atom": -4.516808568139881,
+            "prediction_energy_ev_per_atom": -4.578673953101749,
+            "energy_absolute_error_mev_per_atom": 61.865384961867775,
+            "force_rmse_mev_per_angstrom": 91.23977363301942,
+            "maximum_predicted_force_ev_per_angstrom": 2.8037712574005127,
+            "net_predicted_force_ev_per_angstrom": 5.927609890932217e-06,
+            "finite": true
+          }
+        ]
+      },
+      "symmetry_audit": {
+        "structure": "dhf_p2s5",
+        "energy_invariance_mev_per_atom": 0.0005449567522321429,
+        "force_equivariance_max_abs_mev_per_angstrom": 0.023257896140410628
+      }
+    },
+    "fine_tuned": {
+      "name": "Published LiPS-25 fine-tuned MACE-OMat repeat 1",
+      "task_1_phase_formation": {
+        "protocol": "Published Task 1 alternative using the same DFT-relaxed structures, without model-driven relaxation",
+        "structures": 10,
+        "formation_energy_rmse_ev_per_atom": 0.011579962260316809,
+        "formation_energy_mae_ev_per_atom": 0.008391937554575948,
+        "phases": [
+          {
+            "name": "P2S5",
+            "x_li2s": 0.0,
+            "reference_ev_per_atom": 0.0,
+            "prediction_ev_per_atom": 0.0,
+            "absolute_error_ev_per_atom": 0.0
+          },
+          {
+            "name": "Li2P2S6",
+            "x_li2s": 0.5,
+            "reference_ev_per_atom": -0.07322298674999957,
+            "prediction_ev_per_atom": -0.048789024353027344,
+            "absolute_error_ev_per_atom": 0.024433962396972222
+          },
+          {
+            "name": "Li4P2S7",
+            "x_li2s": 0.67,
+            "reference_ev_per_atom": -0.08566829658342208,
+            "prediction_ev_per_atom": -0.06686236613836082,
+            "absolute_error_ev_per_atom": 0.018805930445061264
+          },
+          {
+            "name": "Li7P3S11",
+            "x_li2s": 0.7,
+            "reference_ev_per_atom": -0.09745108101190399,
+            "prediction_ev_per_atom": -0.08690920330229233,
+            "absolute_error_ev_per_atom": 0.010541877709611652
+          },
+          {
+            "name": "alpha-Li3PS4",
+            "x_li2s": 0.75,
+            "reference_ev_per_atom": -0.04732640462053528,
+            "prediction_ev_per_atom": -0.05934045995984771,
+            "absolute_error_ev_per_atom": 0.012014055339312435
+          },
+          {
+            "name": "beta-Li3PS4",
+            "x_li2s": 0.75,
+            "reference_ev_per_atom": -0.11139931859374919,
+            "prediction_ev_per_atom": -0.10084354877471924,
+            "absolute_error_ev_per_atom": 0.010555769819029948
+          },
+          {
+            "name": "gamma-Li3PS4",
+            "x_li2s": 0.75,
+            "reference_ev_per_atom": -0.11542379453124951,
+            "prediction_ev_per_atom": -0.11144554615020752,
+            "absolute_error_ev_per_atom": 0.003978248381041993
+          },
+          {
+            "name": "high-T Li7PS6",
+            "x_li2s": 0.875,
+            "reference_ev_per_atom": -0.037445579732142624,
+            "prediction_ev_per_atom": -0.038494723183768134,
+            "absolute_error_ev_per_atom": 0.0010491434516255102
+          },
+          {
+            "name": "low-T Li7PS6",
+            "x_li2s": 0.875,
+            "reference_ev_per_atom": -0.04433277276785676,
+            "prediction_ev_per_atom": -0.046873160770961216,
+            "absolute_error_ev_per_atom": 0.0025403880031044587
+          },
+          {
+            "name": "Li2S",
+            "x_li2s": 1.0,
+            "reference_ev_per_atom": 0.0,
+            "prediction_ev_per_atom": 0.0,
+            "absolute_error_ev_per_atom": 0.0
+          }
+        ]
+      },
+      "task_2_melt_quench": {
+        "protocol": "Published Task 2 DFT-labeled melt-quench snapshots",
+        "frames": 35,
+        "atoms_per_frame": 672,
+        "energy_mae_mev_per_atom": 4.631778396736789,
+        "energy_p95_absolute_error_mev_per_atom": 11.751291466239076,
+        "force_rmse_mev_per_angstrom": 123.33027308716652,
+        "force_frame_p95_rmse_mev_per_angstrom": 185.6264969797113,
+        "finite_frames": 35,
+        "elapsed_seconds": 66.88207645899999,
+        "trajectory_windows": {
+          "0-25_ps": {
+            "frames": 5,
+            "energy_mae_mev_per_atom": 0.6336653658854274,
+            "force_rmse_mev_per_angstrom": 47.64525461009255
+          },
+          "25-75_ps": {
+            "frames": 10,
+            "energy_mae_mev_per_atom": 1.850387578961854,
+            "force_rmse_mev_per_angstrom": 102.41291700749915
+          },
+          "75-100_ps": {
+            "frames": 5,
+            "energy_mae_mev_per_atom": 10.771363932105515,
+            "force_rmse_mev_per_angstrom": 181.69208323655667
+          },
+          "100-150_ps": {
+            "frames": 10,
+            "energy_mae_mev_per_atom": 5.885581402901963,
+            "force_rmse_mev_per_angstrom": 142.9912758774471
+          },
+          "150-175_ps": {
+            "frames": 5,
+            "energy_mae_mev_per_atom": 5.545481515438944,
+            "force_rmse_mev_per_angstrom": 96.5431992762562
+          }
+        },
+        "per_frame": [
+          {
+            "label": "mq_0",
+            "source_trajectory_step": 0,
+            "simulation_time_ps": 0,
+            "reference_energy_ev_per_atom": -4.630149641964286,
+            "prediction_energy_ev_per_atom": -4.631518046061198,
+            "energy_absolute_error_mev_per_atom": 1.3684040969126343,
+            "force_rmse_mev_per_angstrom": 22.690963571907904,
+            "maximum_predicted_force_ev_per_angstrom": 0.08405833691358566,
+            "net_predicted_force_ev_per_angstrom": 1.7121955124821397e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_5000",
+            "source_trajectory_step": 5000,
+            "simulation_time_ps": 5,
+            "reference_energy_ev_per_atom": -4.5769974216071425,
+            "prediction_energy_ev_per_atom": -4.577610924130394,
+            "energy_absolute_error_mev_per_atom": 0.6135025232518743,
+            "force_rmse_mev_per_angstrom": 52.064902348389936,
+            "maximum_predicted_force_ev_per_angstrom": 2.596006393432617,
+            "net_predicted_force_ev_per_angstrom": 6.250819751585368e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_10000",
+            "source_trajectory_step": 10000,
+            "simulation_time_ps": 10,
+            "reference_energy_ev_per_atom": -4.5759984807440475,
+            "prediction_energy_ev_per_atom": -4.576994396391369,
+            "energy_absolute_error_mev_per_atom": 0.995915647321155,
+            "force_rmse_mev_per_angstrom": 58.762868188369886,
+            "maximum_predicted_force_ev_per_angstrom": 2.752774238586426,
+            "net_predicted_force_ev_per_angstrom": 1.3667573512066156e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_15000",
+            "source_trajectory_step": 15000,
+            "simulation_time_ps": 15,
+            "reference_energy_ev_per_atom": -4.578520687529762,
+            "prediction_energy_ev_per_atom": -4.578665960402716,
+            "energy_absolute_error_mev_per_atom": 0.14527287295340585,
+            "force_rmse_mev_per_angstrom": 49.33742249659582,
+            "maximum_predicted_force_ev_per_angstrom": 3.1549694538116455,
+            "net_predicted_force_ev_per_angstrom": 9.092394975596108e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_20000",
+            "source_trajectory_step": 20000,
+            "simulation_time_ps": 20,
+            "reference_energy_ev_per_atom": -4.5779987519642855,
+            "prediction_energy_ev_per_atom": -4.5779535202752974,
+            "energy_absolute_error_mev_per_atom": 0.04523168898806773,
+            "force_rmse_mev_per_angstrom": 47.30181406248987,
+            "maximum_predicted_force_ev_per_angstrom": 3.9299449920654297,
+            "net_predicted_force_ev_per_angstrom": 3.4996723115909845e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_25000",
+            "source_trajectory_step": 25000,
+            "simulation_time_ps": 25,
+            "reference_energy_ev_per_atom": -4.577571544151786,
+            "prediction_energy_ev_per_atom": -4.578291393461681,
+            "energy_absolute_error_mev_per_atom": 0.7198493098954373,
+            "force_rmse_mev_per_angstrom": 53.818958102483094,
+            "maximum_predicted_force_ev_per_angstrom": 2.8296244144439697,
+            "net_predicted_force_ev_per_angstrom": 9.998890163842589e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_30000",
+            "source_trajectory_step": 30000,
+            "simulation_time_ps": 30,
+            "reference_energy_ev_per_atom": -4.559566506681548,
+            "prediction_energy_ev_per_atom": -4.559410095214844,
+            "energy_absolute_error_mev_per_atom": 0.1564114667038652,
+            "force_rmse_mev_per_angstrom": 59.30673725538996,
+            "maximum_predicted_force_ev_per_angstrom": 3.295685291290283,
+            "net_predicted_force_ev_per_angstrom": 4.9916220632439945e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_35000",
+            "source_trajectory_step": 35000,
+            "simulation_time_ps": 35,
+            "reference_energy_ev_per_atom": -4.532707822485119,
+            "prediction_energy_ev_per_atom": -4.533821469261532,
+            "energy_absolute_error_mev_per_atom": 1.1136467764130131,
+            "force_rmse_mev_per_angstrom": 64.74824208977387,
+            "maximum_predicted_force_ev_per_angstrom": 4.337434768676758,
+            "net_predicted_force_ev_per_angstrom": 5.400391273724381e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_40000",
+            "source_trajectory_step": 40000,
+            "simulation_time_ps": 40,
+            "reference_energy_ev_per_atom": -4.503770290133929,
+            "prediction_energy_ev_per_atom": -4.5057256789434526,
+            "energy_absolute_error_mev_per_atom": 1.9553888095238392,
+            "force_rmse_mev_per_angstrom": 71.04555597879107,
+            "maximum_predicted_force_ev_per_angstrom": 4.008536338806152,
+            "net_predicted_force_ev_per_angstrom": 4.6278123591037e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_45000",
+            "source_trajectory_step": 45000,
+            "simulation_time_ps": 45,
+            "reference_energy_ev_per_atom": -4.472486229255953,
+            "prediction_energy_ev_per_atom": -4.474912007649739,
+            "energy_absolute_error_mev_per_atom": 2.4257783937864374,
+            "force_rmse_mev_per_angstrom": 80.262030081529,
+            "maximum_predicted_force_ev_per_angstrom": 4.482462406158447,
+            "net_predicted_force_ev_per_angstrom": 6.944148935872363e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_50000",
+            "source_trajectory_step": 50000,
+            "simulation_time_ps": 50,
+            "reference_energy_ev_per_atom": -4.457554605580357,
+            "prediction_energy_ev_per_atom": -4.458666483561198,
+            "energy_absolute_error_mev_per_atom": 1.1118779808407808,
+            "force_rmse_mev_per_angstrom": 87.2989993952174,
+            "maximum_predicted_force_ev_per_angstrom": 5.611666679382324,
+            "net_predicted_force_ev_per_angstrom": 3.4251931992912432e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_55000",
+            "source_trajectory_step": 55000,
+            "simulation_time_ps": 55,
+            "reference_energy_ev_per_atom": -4.406195401577381,
+            "prediction_energy_ev_per_atom": -4.405934288388207,
+            "energy_absolute_error_mev_per_atom": 0.2611131891745444,
+            "force_rmse_mev_per_angstrom": 95.63420305987225,
+            "maximum_predicted_force_ev_per_angstrom": 6.078135013580322,
+            "net_predicted_force_ev_per_angstrom": 1.350299316982273e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_60000",
+            "source_trajectory_step": 60000,
+            "simulation_time_ps": 60,
+            "reference_energy_ev_per_atom": -4.347017207038691,
+            "prediction_energy_ev_per_atom": -4.3476682390485495,
+            "energy_absolute_error_mev_per_atom": 0.6510320098582767,
+            "force_rmse_mev_per_angstrom": 122.8448984565932,
+            "maximum_predicted_force_ev_per_angstrom": 6.311795711517334,
+            "net_predicted_force_ev_per_angstrom": 7.546360393462237e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_65000",
+            "source_trajectory_step": 65000,
+            "simulation_time_ps": 65,
+            "reference_energy_ev_per_atom": -4.280648590252976,
+            "prediction_energy_ev_per_atom": -4.276261465890067,
+            "energy_absolute_error_mev_per_atom": 4.387124362908779,
+            "force_rmse_mev_per_angstrom": 154.3677240458242,
+            "maximum_predicted_force_ev_per_angstrom": 6.378515720367432,
+            "net_predicted_force_ev_per_angstrom": 6.401397513400298e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_70000",
+            "source_trajectory_step": 70000,
+            "simulation_time_ps": 70,
+            "reference_energy_ev_per_atom": -4.227479451458334,
+            "prediction_energy_ev_per_atom": -4.22175779796782,
+            "energy_absolute_error_mev_per_atom": 5.721653490513567,
+            "force_rmse_mev_per_angstrom": 164.62444417422083,
+            "maximum_predicted_force_ev_per_angstrom": 6.435195446014404,
+            "net_predicted_force_ev_per_angstrom": 1.3796383427688852e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_75000",
+            "source_trajectory_step": 75000,
+            "simulation_time_ps": 75,
+            "reference_energy_ev_per_atom": -4.155269380684524,
+            "prediction_energy_ev_per_atom": -4.145722162155878,
+            "energy_absolute_error_mev_per_atom": 9.547218528645374,
+            "force_rmse_mev_per_angstrom": 188.32565395546948,
+            "maximum_predicted_force_ev_per_angstrom": 6.519537925720215,
+            "net_predicted_force_ev_per_angstrom": 8.128115950967185e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_80000",
+            "source_trajectory_step": 80000,
+            "simulation_time_ps": 80,
+            "reference_energy_ev_per_atom": -4.13770850938988,
+            "prediction_energy_ev_per_atom": -4.1292539324079245,
+            "energy_absolute_error_mev_per_atom": 8.454576981955952,
+            "force_rmse_mev_per_angstrom": 162.14481423965557,
+            "maximum_predicted_force_ev_per_angstrom": 6.685759544372559,
+            "net_predicted_force_ev_per_angstrom": 1.572399378346745e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_85000",
+            "source_trajectory_step": 85000,
+            "simulation_time_ps": 85,
+            "reference_energy_ev_per_atom": -4.113554613720238,
+            "prediction_energy_ev_per_atom": -4.099803379603794,
+            "energy_absolute_error_mev_per_atom": 13.751234116443634,
+            "force_rmse_mev_per_angstrom": 195.39188602450673,
+            "maximum_predicted_force_ev_per_angstrom": 6.264834880828857,
+            "net_predicted_force_ev_per_angstrom": 2.888434028136544e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_90000",
+            "source_trajectory_step": 90000,
+            "simulation_time_ps": 90,
+            "reference_energy_ev_per_atom": -4.145550839107143,
+            "prediction_energy_ev_per_atom": -4.134973798479352,
+            "energy_absolute_error_mev_per_atom": 10.577040627790524,
+            "force_rmse_mev_per_angstrom": 184.4697154186721,
+            "maximum_predicted_force_ev_per_angstrom": 5.940018653869629,
+            "net_predicted_force_ev_per_angstrom": 2.2054977307561785e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_95000",
+            "source_trajectory_step": 95000,
+            "simulation_time_ps": 95,
+            "reference_energy_ev_per_atom": -4.138467885357143,
+            "prediction_energy_ev_per_atom": -4.1269411359514505,
+            "energy_absolute_error_mev_per_atom": 11.526749405692094,
+            "force_rmse_mev_per_angstrom": 176.3391839630995,
+            "maximum_predicted_force_ev_per_angstrom": 6.392436504364014,
+            "net_predicted_force_ev_per_angstrom": 9.407909601577558e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_100000",
+            "source_trajectory_step": 100000,
+            "simulation_time_ps": 100,
+            "reference_energy_ev_per_atom": -4.119705090639881,
+            "prediction_energy_ev_per_atom": -4.107429867699032,
+            "energy_absolute_error_mev_per_atom": 12.275222940848707,
+            "force_rmse_mev_per_angstrom": 181.53202628852617,
+            "maximum_predicted_force_ev_per_angstrom": 8.010553359985352,
+            "net_predicted_force_ev_per_angstrom": 1.160612009698525e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_105000",
+            "source_trajectory_step": 105000,
+            "simulation_time_ps": 105,
+            "reference_energy_ev_per_atom": -4.157832614241071,
+            "prediction_energy_ev_per_atom": -4.146466209774926,
+            "energy_absolute_error_mev_per_atom": 11.366404466145674,
+            "force_rmse_mev_per_angstrom": 171.14109399634054,
+            "maximum_predicted_force_ev_per_angstrom": 4.757084846496582,
+            "net_predicted_force_ev_per_angstrom": 1.0697996003727894e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_110000",
+            "source_trajectory_step": 110000,
+            "simulation_time_ps": 110,
+            "reference_energy_ev_per_atom": -4.2202894190625,
+            "prediction_energy_ev_per_atom": -4.214897882370722,
+            "energy_absolute_error_mev_per_atom": 5.391536691778498,
+            "force_rmse_mev_per_angstrom": 162.71632181534486,
+            "maximum_predicted_force_ev_per_angstrom": 8.396259307861328,
+            "net_predicted_force_ev_per_angstrom": 9.499417501501739e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_115000",
+            "source_trajectory_step": 115000,
+            "simulation_time_ps": 115,
+            "reference_energy_ev_per_atom": -4.2677716630505955,
+            "prediction_energy_ev_per_atom": -4.26490238734654,
+            "energy_absolute_error_mev_per_atom": 2.869275704055596,
+            "force_rmse_mev_per_angstrom": 153.87637093491344,
+            "maximum_predicted_force_ev_per_angstrom": 5.3405070304870605,
+            "net_predicted_force_ev_per_angstrom": 9.97803817881504e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_120000",
+            "source_trajectory_step": 120000,
+            "simulation_time_ps": 120,
+            "reference_energy_ev_per_atom": -4.316985557991071,
+            "prediction_energy_ev_per_atom": -4.319240388416109,
+            "energy_absolute_error_mev_per_atom": 2.2548304250378237,
+            "force_rmse_mev_per_angstrom": 136.2878786014483,
+            "maximum_predicted_force_ev_per_angstrom": 5.430074691772461,
+            "net_predicted_force_ev_per_angstrom": 8.460710887447931e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_125000",
+            "source_trajectory_step": 125000,
+            "simulation_time_ps": 125,
+            "reference_energy_ev_per_atom": -4.365030787485119,
+            "prediction_energy_ev_per_atom": -4.368011111304874,
+            "energy_absolute_error_mev_per_atom": 2.980323819754993,
+            "force_rmse_mev_per_angstrom": 127.79039073270023,
+            "maximum_predicted_force_ev_per_angstrom": 5.282469749450684,
+            "net_predicted_force_ev_per_angstrom": 6.912147455295781e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_130000",
+            "source_trajectory_step": 130000,
+            "simulation_time_ps": 130,
+            "reference_energy_ev_per_atom": -4.392687587693453,
+            "prediction_energy_ev_per_atom": -4.397283644903274,
+            "energy_absolute_error_mev_per_atom": 4.596057209821147,
+            "force_rmse_mev_per_angstrom": 130.33315025726495,
+            "maximum_predicted_force_ev_per_angstrom": 5.7150559425354,
+            "net_predicted_force_ev_per_angstrom": 3.779736061915173e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_135000",
+            "source_trajectory_step": 135000,
+            "simulation_time_ps": 135,
+            "reference_energy_ev_per_atom": -4.4338557426190475,
+            "prediction_energy_ev_per_atom": -4.440135774158296,
+            "energy_absolute_error_mev_per_atom": 6.2800315392488315,
+            "force_rmse_mev_per_angstrom": 120.11548379946579,
+            "maximum_predicted_force_ev_per_angstrom": 4.155375003814697,
+            "net_predicted_force_ev_per_angstrom": 3.505416998450528e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_140000",
+            "source_trajectory_step": 140000,
+            "simulation_time_ps": 140,
+            "reference_energy_ev_per_atom": -4.475477880372024,
+            "prediction_energy_ev_per_atom": -4.4826416742234,
+            "energy_absolute_error_mev_per_atom": 7.163793851375999,
+            "force_rmse_mev_per_angstrom": 109.77595915457879,
+            "maximum_predicted_force_ev_per_angstrom": 3.4598069190979004,
+            "net_predicted_force_ev_per_angstrom": 1.0649077012203634e-05,
+            "finite": true
+          },
+          {
+            "label": "mq_145000",
+            "source_trajectory_step": 145000,
+            "simulation_time_ps": 145,
+            "reference_energy_ev_per_atom": -4.4901193281696425,
+            "prediction_energy_ev_per_atom": -4.493797665550595,
+            "energy_absolute_error_mev_per_atom": 3.6783373809523567,
+            "force_rmse_mev_per_angstrom": 117.03576248624128,
+            "maximum_predicted_force_ev_per_angstrom": 3.6121044158935547,
+            "net_predicted_force_ev_per_angstrom": 3.6695603284897516e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_150000",
+            "source_trajectory_step": 150000,
+            "simulation_time_ps": 150,
+            "reference_energy_ev_per_atom": -4.512547010372024,
+            "prediction_energy_ev_per_atom": -4.5179199945359,
+            "energy_absolute_error_mev_per_atom": 5.3729841638761044,
+            "force_rmse_mev_per_angstrom": 100.17988270313603,
+            "maximum_predicted_force_ev_per_angstrom": 2.913297414779663,
+            "net_predicted_force_ev_per_angstrom": 2.924768068623962e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_155000",
+            "source_trajectory_step": 155000,
+            "simulation_time_ps": 155,
+            "reference_energy_ev_per_atom": -4.51132493014881,
+            "prediction_energy_ev_per_atom": -4.517319815499442,
+            "energy_absolute_error_mev_per_atom": 5.994885350632195,
+            "force_rmse_mev_per_angstrom": 95.32666721405548,
+            "maximum_predicted_force_ev_per_angstrom": 2.6982648372650146,
+            "net_predicted_force_ev_per_angstrom": 7.723129783698823e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_160000",
+            "source_trajectory_step": 160000,
+            "simulation_time_ps": 160,
+            "reference_energy_ev_per_atom": -4.515759522202381,
+            "prediction_energy_ev_per_atom": -4.520791916620164,
+            "energy_absolute_error_mev_per_atom": 5.032394417782804,
+            "force_rmse_mev_per_angstrom": 98.28134627238548,
+            "maximum_predicted_force_ev_per_angstrom": 3.171997308731079,
+            "net_predicted_force_ev_per_angstrom": 7.001532139838673e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_165000",
+            "source_trajectory_step": 165000,
+            "simulation_time_ps": 165,
+            "reference_energy_ev_per_atom": -4.516785799910714,
+            "prediction_energy_ev_per_atom": -4.5216656639462425,
+            "energy_absolute_error_mev_per_atom": 4.879864035528314,
+            "force_rmse_mev_per_angstrom": 94.96234662219102,
+            "maximum_predicted_force_ev_per_angstrom": 2.645084857940674,
+            "net_predicted_force_ev_per_angstrom": 2.951972419396043e-06,
+            "finite": true
+          },
+          {
+            "label": "mq_170000",
+            "source_trajectory_step": 170000,
+            "simulation_time_ps": 170,
+            "reference_energy_ev_per_atom": -4.516808568139881,
+            "prediction_energy_ev_per_atom": -4.523255847749256,
+            "energy_absolute_error_mev_per_atom": 6.4472796093753,
+            "force_rmse_mev_per_angstrom": 93.82267290381102,
+            "maximum_predicted_force_ev_per_angstrom": 2.854795217514038,
+            "net_predicted_force_ev_per_angstrom": 4.602119133778615e-06,
+            "finite": true
+          }
+        ]
+      },
+      "symmetry_audit": {
+        "structure": "dhf_p2s5",
+        "energy_invariance_mev_per_atom": 0.0005449567522321429,
+        "force_equivariance_max_abs_mev_per_angstrom": 0.026459401145373374
+      }
+    }
+  },
+  "fine_tuning_comparison": {
+    "task_1_formation_rmse_ev_per_atom": {
+      "zero_shot": 0.015583438840507054,
+      "fine_tuned": 0.011579962260316809,
+      "absolute_change": -0.004003476580190245,
+      "percent_change": -25.69058486489995,
+      "fine_tuning_improved": true
+    },
+    "task_2_energy_mae_mev_per_atom": {
+      "zero_shot": 68.03708825762652,
+      "fine_tuned": 4.631778396736789,
+      "absolute_change": -63.40530986088973,
+      "percent_change": -93.19227422079221,
+      "fine_tuning_improved": true
+    },
+    "task_2_force_rmse_mev_per_angstrom": {
+      "zero_shot": 114.5357974271285,
+      "fine_tuned": 123.33027308716652,
+      "absolute_change": 8.794475660038017,
+      "percent_change": 7.678364194943818,
+      "fine_tuning_improved": false
+    }
+  },
+  "questions": {
+    "meaningful_downstream_task": "Task 1 evaluates phase formation energies; Task 3 ionic conductivity is not yet run locally.",
+    "disorder_and_unusual_conditions": "Task 2 evaluates 35 DFT-labeled snapshots from a 672-atom melt-quench trajectory.",
+    "physical_stability": "This run checks finite outputs and rigid-transform symmetry. Published Task 4 long MD survival is not yet run locally.",
+    "fine_tuning_tradeoffs": "The same MACE-OMat family is compared before and after LiPS-25 fine-tuning across Task 1 and Task 2.",
+    "reproducibility": "Every local input and model artifact is recorded by SHA-256 with pinned runtime versions."
+  },
+  "method_notes": {
+    "energy_offset_identifiability": "The zero-shot energy-offset fit uses only Li7P3S11 structures, so separate Li/P/S offsets are underdetermined. Total-energy correction at that fixed composition is usable; Task 1 formation energies cancel any linear elemental offsets.",
+    "trajectory_time_mapping": "Following the published Task 2 notebook, the 35 source-step-sorted snapshots are assigned 0, 5, ..., 170 ps."
+  },
+  "claim_boundary": "Computational benchmark only; no experimental validation or local Task 3/4 molecular-dynamics claim."
+}
