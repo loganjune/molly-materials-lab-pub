@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from .data import LIPS25_DOI, LIPS25_REPOSITORY, file_sha256
+from .fetch import UPSTREAM_COMMIT
 
 
 CRYSTAL_LABELS = (
@@ -183,6 +184,66 @@ def evaluate_task_2(model, path: Path, model_name: str) -> dict:
     }
 
 
+def evaluate_fine_tuning_validation(model, path: Path, model_name: str) -> dict:
+    """Score one checkpoint on the official fine-tuning validation split."""
+    from ase.io import read
+
+    structures = read(path, index=":", format="extxyz")
+    calculator = _calculator(model)
+    energy_residuals = []
+    force_residuals = []
+    atom_count = 0
+    for frame_index, structure in enumerate(structures):
+        reference_energy = float(structure.info["energy_per_at"])
+        reference_forces = structure.get_forces().copy()
+        candidate = structure.copy()
+        candidate.calc = calculator
+        predicted_energy = candidate.get_potential_energy() / len(candidate)
+        predicted_forces = candidate.get_forces()
+        energy_residuals.append(predicted_energy - reference_energy)
+        force_residuals.append((predicted_forces - reference_forces).reshape(-1))
+        atom_count += len(candidate)
+        if (frame_index + 1) % 10 == 0:
+            print(
+                f"{model_name}: validation frame {frame_index + 1}/{len(structures)}",
+                flush=True,
+            )
+
+    energy_residual = np.asarray(energy_residuals)
+    force_residual = np.concatenate(force_residuals)
+    return {
+        "protocol": "Official Li7P3S11 fine-tuning validation split; held-out melt-quench frames are not used",
+        "frames": len(structures),
+        "atoms": atom_count,
+        "energy_mae_mev_per_atom": float(
+            np.mean(np.abs(energy_residual)) * 1000.0
+        ),
+        "force_rmse_mev_per_angstrom": float(
+            np.sqrt(np.mean(np.square(force_residual))) * 1000.0
+        ),
+    }
+
+
+def select_validation_candidate(candidates: dict[str, dict]) -> str:
+    """Select by force RMSE, then energy MAE and name for deterministic ties."""
+    if not candidates:
+        raise ValueError("At least one validation candidate is required")
+    required = ("force_rmse_mev_per_angstrom", "energy_mae_mev_per_atom")
+    for name, metrics in candidates.items():
+        for metric in required:
+            value = float(metrics[metric])
+            if not np.isfinite(value) or value < 0.0:
+                raise ValueError(f"Invalid {metric} for {name}: {value}")
+    return min(
+        candidates,
+        key=lambda name: (
+            candidates[name]["force_rmse_mev_per_angstrom"],
+            candidates[name]["energy_mae_mev_per_atom"],
+            name,
+        ),
+    )
+
+
 def symmetry_audit(model, path: Path) -> dict:
     from ase.io import read
 
@@ -273,12 +334,52 @@ def comparison(zero_shot: dict, fine_tuned: dict) -> dict:
     }
 
 
+def named_comparison(
+    baseline: dict,
+    candidate: dict,
+    baseline_name: str,
+    candidate_name: str,
+) -> dict:
+    """Compare two models without implying that either one is fine-tuned."""
+    compared = comparison(baseline, candidate)
+    return {
+        metric: {
+            baseline_name: values["zero_shot"],
+            candidate_name: values["fine_tuned"],
+            "absolute_change": values["absolute_change"],
+            "percent_change": values["percent_change"],
+            "candidate_improved": values["fine_tuning_improved"],
+        }
+        for metric, values in compared.items()
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run reproducible LiPS-25 model benchmarks.")
     parser.add_argument(
         "--fine-tuned-model",
         type=Path,
-        default=Path("artifacts/lips-25/mace-omat-finetuned-1.pt"),
+        action="append",
+        dest="fine_tuned_models",
+        help="Fine-tuned checkpoint to consider. Repeat to provide multiple candidates.",
+    )
+    parser.add_argument(
+        "--fine-tuning-validation",
+        type=Path,
+        default=Path(
+            "data/lips-25-fine-tuning/lips-25-li7p3s11-val.extxyz"
+        ),
+    )
+    parser.add_argument(
+        "--specialist-model",
+        type=Path,
+        default=Path("artifacts/lips-25/mace-lips25-cutoff6-repeat1.pt"),
+        help="Paper-highlighted LiPS-specific 6-angstrom MACE comparison.",
+    )
+    parser.add_argument(
+        "--skip-specialist",
+        action="store_true",
+        help="Skip the separate LiPS-specific architecture comparison.",
     )
     parser.add_argument("--zero-shot-name", default="medium-omat-0")
     parser.add_argument(
@@ -308,37 +409,106 @@ def main() -> None:
 
     from graph_pes.models import load_model
 
+    fine_tuned_paths = args.fine_tuned_models or [
+        Path(f"artifacts/lips-25/mace-omat-finetuned-{repeat}.pt")
+        for repeat in range(1, 6)
+    ]
+    validation_candidates = {}
+    for repeat, path in enumerate(fine_tuned_paths, start=1):
+        candidate_name = f"repeat_{repeat}"
+        candidate = load_model(path)
+        candidate.eval()
+        validation_candidates[candidate_name] = evaluate_fine_tuning_validation(
+            candidate,
+            args.fine_tuning_validation,
+            f"Fine-tuned MACE-OMat {candidate_name}",
+        )
+    selected_name = select_validation_candidate(validation_candidates)
+    selected_index = int(selected_name.removeprefix("repeat_")) - 1
+    selected_path = fine_tuned_paths[selected_index]
+
     zero_shot = load_zero_shot_model(
         args.zero_shot_name, args.offset_data, args.zero_shot_cache
     )
-    fine_tuned = load_model(args.fine_tuned_model)
+    reference_fine_tuned = load_model(fine_tuned_paths[0])
+    selected_fine_tuned = (
+        reference_fine_tuned
+        if selected_index == 0
+        else load_model(selected_path)
+    )
     zero_shot_results = evaluate_model(
         f"MACE-OMat {args.zero_shot_name} with fitted energy offsets",
         zero_shot,
         args.task_1,
         args.task_2,
     )
-    fine_tuned_results = evaluate_model(
+    reference_fine_tuned_results = evaluate_model(
         "Published LiPS-25 fine-tuned MACE-OMat repeat 1",
-        fine_tuned,
+        reference_fine_tuned,
         args.task_1,
         args.task_2,
+    )
+    selected_fine_tuned_results = (
+        reference_fine_tuned_results
+        if selected_index == 0
+        else evaluate_model(
+            f"Published LiPS-25 fine-tuned MACE-OMat {selected_name}, selected on validation force RMSE",
+            selected_fine_tuned,
+            args.task_1,
+            args.task_2,
+        )
+    )
+    specialist_results = None
+    if not args.skip_specialist:
+        specialist = load_model(args.specialist_model)
+        specialist_results = evaluate_model(
+            "Published LiPS-25 from-scratch MACE, 6 angstrom cutoff, repeat 1",
+            specialist,
+            args.task_1,
+            args.task_2,
+        )
+    ranked_candidates = sorted(
+        validation_candidates,
+        key=lambda name: validation_candidates[name][
+            "force_rmse_mev_per_angstrom"
+        ],
     )
     report = {
         "name": "Molly Materials Lab — LiPS-25 benchmark",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "source_repository": LIPS25_REPOSITORY,
+        "source_commit": UPSTREAM_COMMIT,
         "paper_doi": LIPS25_DOI,
         "runtime": {
             "graph_pes": importlib.metadata.version("graph-pes"),
             "mace_torch": importlib.metadata.version("mace-torch"),
         },
         "artifacts": {
-            "fine_tuned_model": {
-                "path": str(args.fine_tuned_model),
-                "sha256": file_sha256(args.fine_tuned_model),
-                "upstream_path": "models/fine-tuned/maceomat0/model_1.pt",
+            "fine_tuned_models": [
+                {
+                    "path": str(path),
+                    "sha256": file_sha256(path),
+                    "upstream_path": f"models/fine-tuned/maceomat0/model_{repeat}.pt",
+                }
+                for repeat, path in enumerate(fine_tuned_paths, start=1)
+            ],
+            "selected_fine_tuned_model": {
+                "candidate": selected_name,
+                "path": str(selected_path),
+                "sha256": file_sha256(selected_path),
             },
+            "fine_tuning_validation_sha256": file_sha256(
+                args.fine_tuning_validation
+            ),
+            "specialist_model": (
+                {
+                    "path": str(args.specialist_model),
+                    "sha256": file_sha256(args.specialist_model),
+                    "upstream_path": "models/mace-models/cutoff/model_mace_cutoff_6_1.pt",
+                }
+                if not args.skip_specialist
+                else None
+            ),
             "zero_shot_offset_cache": {
                 "path": str(args.zero_shot_cache),
                 "sha256": file_sha256(args.zero_shot_cache),
@@ -349,18 +519,56 @@ def main() -> None:
         },
         "models": {
             "zero_shot": zero_shot_results,
-            "fine_tuned": fine_tuned_results,
+            "fine_tuned_repeat_1": reference_fine_tuned_results,
+            "fine_tuned_selected": selected_fine_tuned_results,
+            "specialist_cutoff_6": specialist_results,
         },
-        "fine_tuning_comparison": comparison(zero_shot_results, fine_tuned_results),
+        "validation_selection": {
+            "selection_metric": "force_rmse_mev_per_angstrom",
+            "test_data_used_for_selection": False,
+            "candidates": validation_candidates,
+            "ranking": ranked_candidates,
+            "selected": selected_name,
+            "runner_up_margin_mev_per_angstrom": (
+                validation_candidates[ranked_candidates[1]][
+                    "force_rmse_mev_per_angstrom"
+                ]
+                - validation_candidates[ranked_candidates[0]][
+                    "force_rmse_mev_per_angstrom"
+                ]
+                if len(ranked_candidates) > 1
+                else None
+            ),
+        },
+        "fine_tuning_comparison": comparison(
+            zero_shot_results, selected_fine_tuned_results
+        ),
+        "repeat_selection_comparison": named_comparison(
+            reference_fine_tuned_results,
+            selected_fine_tuned_results,
+            "repeat_1",
+            selected_name,
+        ),
+        "specialist_comparison": (
+            named_comparison(
+                zero_shot_results,
+                specialist_results,
+                "zero_shot",
+                "specialist_cutoff_6",
+            )
+            if specialist_results is not None
+            else None
+        ),
         "questions": {
             "meaningful_downstream_task": "Task 1 evaluates phase formation energies; Task 3 ionic conductivity is not yet run locally.",
             "disorder_and_unusual_conditions": "Task 2 evaluates 35 DFT-labeled snapshots from a 672-atom melt-quench trajectory.",
             "physical_stability": "This run checks finite outputs and rigid-transform symmetry. Published Task 4 long MD survival is not yet run locally.",
-            "fine_tuning_tradeoffs": "The same MACE-OMat family is compared before and after LiPS-25 fine-tuning across Task 1 and Task 2.",
+            "fine_tuning_tradeoffs": "Five official MACE-OMat fine-tuning repeats are ranked only on the published validation split. The locked winner is then compared with zero-shot, repeat 1 and a paper-highlighted LiPS-specific model.",
             "reproducibility": "Every local input and model artifact is recorded by SHA-256 with pinned runtime versions.",
         },
         "method_notes": {
             "energy_offset_identifiability": "The zero-shot energy-offset fit uses only Li7P3S11 structures, so separate Li/P/S offsets are underdetermined. Total-energy correction at that fixed composition is usable; Task 1 formation energies cancel any linear elemental offsets.",
+            "selection_boundary": "The 35-frame melt-quench benchmark is never used to select among the five fine-tuned repeats. The 6-angstrom specialist is a separate paper-selected architecture check, not another fine-tuning candidate.",
             "trajectory_time_mapping": "Following the published Task 2 notebook, the 35 source-step-sorted snapshots are assigned 0, 5, ..., 170 ps.",
         },
         "claim_boundary": "Computational benchmark only; no experimental validation or local Task 3/4 molecular-dynamics claim.",

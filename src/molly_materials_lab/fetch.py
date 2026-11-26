@@ -47,9 +47,45 @@ ARTIFACTS = (
         "benchmark",
     ),
     Artifact(
+        "data/fine-tuning/lips-25-li7p3s11-val.extxyz",
+        Path("data/lips-25-fine-tuning/lips-25-li7p3s11-val.extxyz"),
+        "b5753e6a0cb6b14609a6a16fd00a0c2fcb5555ca8bbe6e8f4d14ca74c6fbe26b",
+        "benchmark",
+    ),
+    Artifact(
         "models/fine-tuned/maceomat0/model_1.pt",
         Path("artifacts/lips-25/mace-omat-finetuned-1.pt"),
         "63c673fcb7e30051e311f346325209391fe273420f30dcb81da237018fc07ac2",
+        "benchmark",
+    ),
+    Artifact(
+        "models/fine-tuned/maceomat0/model_2.pt",
+        Path("artifacts/lips-25/mace-omat-finetuned-2.pt"),
+        "e90d39ebb1e36852ff883865ab95aba8b9721372ef5cd6897c8af7b0cbc73aa9",
+        "benchmark",
+    ),
+    Artifact(
+        "models/fine-tuned/maceomat0/model_3.pt",
+        Path("artifacts/lips-25/mace-omat-finetuned-3.pt"),
+        "4f27a4806b1a31dcaf9c9001a3da22e09e02c1c8f9792f452e822fff10994dee",
+        "benchmark",
+    ),
+    Artifact(
+        "models/fine-tuned/maceomat0/model_4.pt",
+        Path("artifacts/lips-25/mace-omat-finetuned-4.pt"),
+        "9c23d06079a47d6268d4cdecebecc998871d429cd68c1ee226ec509ab8b16e26",
+        "benchmark",
+    ),
+    Artifact(
+        "models/fine-tuned/maceomat0/model_5.pt",
+        Path("artifacts/lips-25/mace-omat-finetuned-5.pt"),
+        "0b3dc5e5845c3f9ddcfdbbf07f2c8d1b259719f13f78a5ed0c8cc8adf9b24bfd",
+        "benchmark",
+    ),
+    Artifact(
+        "models/mace-models/cutoff/model_mace_cutoff_6_1.pt",
+        Path("artifacts/lips-25/mace-lips25-cutoff6-repeat1.pt"),
+        "580b14ff4b1b939ea26507d0403626c76616a725ddda810b117215914bd5b248",
         "benchmark",
     ),
     Artifact(
